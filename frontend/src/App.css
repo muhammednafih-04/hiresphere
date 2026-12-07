@@ -813,7 +813,7 @@ footer p {
   margin-top: 15px;
   border: none;
   border-radius: 7px;
-  background: #ff6b35;
+  background: #f06f06;
   color: white;
   font-weight: bold;
   cursor: pointer;
@@ -831,7 +831,7 @@ footer p {
 .signup-text button {
   background: none;
   border: none;
-  color: #ff8b5e;
+  color: #f70e0e;
   font-weight: bold;
   cursor: pointer;
   margin-left: 5px;
