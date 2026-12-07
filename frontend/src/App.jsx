@@ -3,7 +3,10 @@ import './App.css';
 import Applications from "./Application.jsx";
 import AdminDashboard from "./Admin_dashboard.jsx";
 import Login from "./Login.jsx";
-import ManageJobs  from "./Managejobs.jsx";
+import Register from './register.jsx';
+import ManageJobs from './managejobs.jsx';
+import UserDashboard from './user.jsx';
+import Welcome from './welcome.jsx';
 
 const API_URL = 'http://127.0.0.1:8000/api/jobs/';
 
@@ -21,15 +24,20 @@ function App() {
   const [applicationJob, setApplicationJob] = useState(null);
   const [jobTypeFilter, setJobTypeFilter] = useState('');
   const [searchTerm, setSearchTerm] = useState('')
+  const [showRegister, setShowRegister] = useState(false);
+  const [userRole, setUserRole] = useState("");
+  const [currentUser, setCurrentUser] = useState(null);
   const [showApplications, setShowApplications] = useState(false);
   const [applicationMessage, setApplicationMessage] = useState("");
   const [applying, setApplying] = useState(false);
+  const [showUserLogin, setShowUserLogin] = useState(false);
   const [applicationForm, setApplicationForm] = useState({
   applicant_name: "",
   applicant_email: "",
   resume_link: "",
   cover_letter: "",
 });
+const [showAdminLogin, setShowAdminLogin] = useState(false);
 
 const handleApplicationChange = (e) => {
   const { name, value, files } = e.target;
@@ -63,21 +71,44 @@ const handleApplicationChange = (e) => {
   const [accessToken, setAccessToken] = useState(
     sessionStorage.getItem("accessToken") || ""
   );
-  const handleLogin = (access, refresh) => {
-    sessionStorage.setItem("accessToken", access);
-    sessionStorage.setItem("refreshToken", refresh);
-    setAccessToken(access);
+  const handleLogin = async (access, refresh) => {
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/profile/", {
+        headers: {
+          Authorization: `Bearer ${access}`,
+        },
+      });
+  
+      if (!response.ok) {
+        throw new Error("Could not verify account.");
+      }
+  
+      const user = await response.json();
+  
+      sessionStorage.setItem("accessToken", access);
+      sessionStorage.setItem("refreshToken", refresh);
+  
+      setAccessToken(access);
+      setCurrentUser(user);
+      setUserRole(user.is_staff ? "admin" : "user");
+      setShowAdminLogin(false);
+  
+    } catch (error) {
+      alert(error.message);
+    }
   };
   const handleLogout = () => {
     sessionStorage.removeItem("accessToken");
     sessionStorage.removeItem("refreshToken");
     setAccessToken("");
+    setUserRole("");
+   setCurrentUser(null);
   };
 
 
   async function loadJobs() {
     try {
-      const response = await fetch(API_URL);
+      const rsesponse = await fetch(API_URL);
 
       if (!response.ok) {
         throw new Error('Could not load jobs');
@@ -180,7 +211,6 @@ async function handleSubmit(event) {
   }
 }
 
-
 const handleApplicationSubmit = async (e) => {
   e.preventDefault();
   setApplying(true);
@@ -252,17 +282,69 @@ alert("Application submitted successfully!");
   //***************//
 //*******HTML********//
  //****************//
-  return accessToken ? (
+ // Admin dashboard
+// Admin dashboard
+if (accessToken && userRole === "admin") {
+  return (
     <AdminDashboard
       accessToken={accessToken}
       onLogout={handleLogout}
     />
-  ) : (
-    <Login onLogin={handleLogin} />
   );
-}; 
-export default App;
-{/*
+}
+
+// Public user website
+if (accessToken && userRole === "user") {
+  return (
+    <UserDashboard
+      accessToken={accessToken}
+      currentUser={currentUser}
+      onLogout={handleLogout}
+    />
+  );
+}
+
+// Admin login
+if (showAdminLogin) {
+  return (
+    <Login
+      onLogin={handleLogin}
+      onBack={() => setShowAdminLogin(false)}
+    />
+  );
+}
+
+// User login
+if (showUserLogin) {
+  return (
+    <Login
+      onLogin={handleLogin}
+      onBack={() => setShowUserLogin(false)}
+    />
+  );
+}
+
+// Registration
+if (showRegister) {
+  return (
+    <Register
+      onRegister={() => {
+        setShowRegister(false);
+        setShowUserLogin(true);
+      }}
+    />
+  );
+}
+
+// Welcome page
+return (
+  <Welcome
+    onAdminLogin={() => setShowAdminLogin(true)}
+    onUserLogin={() => setShowUserLogin(true)}
+    onRegister={() => setShowRegister(true)}
+  />
+);
+return (
     <div className="app">
       <nav className="navbar">
     <a className="logo" href="/">HireSphere<span>.</span></a>
@@ -271,12 +353,19 @@ export default App;
           <a href="#jobs">Find Jobs</a>
           <a href="#post-job">Post a Job</a>
           <a href="#about">About</a>
-          <button
-            className="login-btn"
-            onClick={() => alert('Login module coming soon!')}
-          >
-            Login
-          </button>
+         <button
+  className="login-btn"
+  onClick={() => setShowUserLogin(true)}
+>
+  User Login
+</button>
+
+<button
+  className="login-btn"
+  onClick={() => setShowRegister(true)}
+>
+  Sign Up
+</button>
         </div>
       </nav>
           
@@ -293,8 +382,6 @@ export default App;
   
   </div>
 )}
-
-
       <header className="hero">
         <p className="eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</p>
 
@@ -710,4 +797,5 @@ export default App;
         <p>© 2026 HireSphere</p>
       </footer>
     </div>
-  */}
+  )}; 
+  export default App;

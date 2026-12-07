@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "./App.css";
 
-function Login({ onLogin }) {
+function Login({ onLogin, onBack }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -71,6 +71,10 @@ function Login({ onLogin }) {
 
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}
+        </button>
+
+        <button type="button" onClick={onBack}>
+        Back to Website
         </button>
       </form>
     </div>

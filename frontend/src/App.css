@@ -718,3 +718,132 @@ footer p {
   color: rgb(255, 255, 255);
 }
 
+
+.welcome-page {
+  min-height: 100vh;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.welcome-navbar {
+  padding: 25px 8%;
+  border-bottom: 1px solid #293548;
+}
+
+.welcome-navbar h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.welcome-navbar span {
+  color: #ff6b35;
+}
+
+.welcome-content {
+  max-width: 1000px;
+  margin: auto;
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.welcome-tag {
+  color: #ff8b5e;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.welcome-content h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.welcome-content h1 span {
+  color: #ff6b35;
+}
+
+.welcome-description {
+  color: #aeb9c9;
+  max-width: 550px;
+  margin: 0 auto 45px;
+  line-height: 1.7;
+}
+
+.login-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.login-card {
+  background: #1e293b;
+  border: 1px solid #344256;
+  border-radius: 16px;
+  padding: 35px 25px;
+  transition: 0.3s;
+}
+
+.login-card:hover {
+  transform: translateY(-6px);
+  border-color: #ff6b35;
+}
+
+.welcome-icon {
+  font-size: 38px;
+  color: #ff6b35;
+}
+
+.login-card h2 {
+  margin: 15px 0;
+}
+
+.login-card p {
+  color: #aeb9c9;
+  min-height: 45px;
+  line-height: 1.6;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 7px;
+  background: #ff6b35;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: #e95623;
+}
+
+.signup-text {
+  margin-top: 35px;
+  color: #aeb9c9;
+}
+
+.signup-text button {
+  background: none;
+  border: none;
+  color: #ff8b5e;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+@media (max-width: 600px) {
+  .login-options {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-content h1 {
+    font-size: 34px;
+  }
+}
+

@@ -12,6 +12,8 @@ urlpatterns = [
     'applications/<int:pk>/',
     views.application_detail,
     name='application_detail'),
+    path('register/', views.register_user, name='register'),
+    path('profile/', views.user_profile, name='profile'),
     ]
 if settings.DEBUG:
     urlpatterns += static(
