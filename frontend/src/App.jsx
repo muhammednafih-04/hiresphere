@@ -5,7 +5,6 @@ import AdminDashboard from "./Admin_dashboard.jsx";
 import Login from "./Login.jsx";
 import Register from './register.jsx';
 import ManageJobs from './managejobs.jsx';
-import UserDashboard from './user.jsx';
 import Welcome from './welcome.jsx';
 
 const API_URL = 'http://127.0.0.1:8000/api/jobs/';
@@ -108,7 +107,7 @@ const handleApplicationChange = (e) => {
 
   async function loadJobs() {
     try {
-      const rsesponse = await fetch(API_URL);
+      const response = await fetch(API_URL);
 
       if (!response.ok) {
         throw new Error('Could not load jobs');
@@ -210,7 +209,6 @@ async function handleSubmit(event) {
     setSubmitting(false);
   }
 }
-
 const handleApplicationSubmit = async (e) => {
   e.preventDefault();
   setApplying(true);
@@ -293,17 +291,6 @@ if (accessToken && userRole === "admin") {
   );
 }
 
-// Public user website
-if (accessToken && userRole === "user") {
-  return (
-    <UserDashboard
-      accessToken={accessToken}
-      currentUser={currentUser}
-      onLogout={handleLogout}
-    />
-  );
-}
-
 // Admin login
 if (showAdminLogin) {
   return (
@@ -336,14 +323,8 @@ if (showRegister) {
   );
 }
 
-// Welcome page
-return (
-  <Welcome
-    onAdminLogin={() => setShowAdminLogin(true)}
-    onUserLogin={() => setShowUserLogin(true)}
-    onRegister={() => setShowRegister(true)}
-  />
-);
+
+if (accessToken && userRole === "user") {
 return (
     <div className="app">
       <nav className="navbar">
@@ -491,7 +472,6 @@ return (
       }
       required
     />
-
     <textarea
       name="cover_letter"
       placeholder="Write your cover letter"
@@ -506,7 +486,6 @@ return (
 )}
 
 {applicationMessage && <p>{applicationMessage}</p>}
-
 
       <main>
         <section id="post-job" className="post-job-section">
@@ -535,7 +514,6 @@ return (
                   required
                 />
               </label>
-
               <label>
                 Company Name
                 <input
@@ -547,7 +525,6 @@ return (
                   required
                 />
               </label>
-
               <label>
                 Location
                 <input
@@ -587,7 +564,6 @@ return (
                   required
                 />
               </label>
-
               <label>
                 Required Skills
                 <input
@@ -660,8 +636,6 @@ return (
     <option value="Contract">Contract</option>
   </select>
 </div>
-
-
             <span className="job-count">
               {jobs.length} jobs
             </span>
@@ -683,9 +657,7 @@ return (
                 <div className="company-icon">
                   {(job.company || '?').charAt(0).toUpperCase()}
                 </div>
-
                 <span className="job-type">{job.job_type}</span>
-
                 <span className="job-count">
                 {filteredJobs.length} jobs found
                 </span>
@@ -744,7 +716,6 @@ return (
           }
           required
         />
-
         <input
           type="email"
           placeholder="Email Address"
@@ -756,7 +727,6 @@ return (
             })
           }
           required/>
-          
         <input
           type="file"
           name="resume"
@@ -769,7 +739,6 @@ return (
           }
           required
         />
-
         <textarea
           placeholder="Cover Letter (optional)"
           value={applicationData.cover_letter}
@@ -787,8 +756,7 @@ return (
   </div>
 )}
 </div>
-              
-        </section>
+                  </section>
       </main>
 
       <footer id="about">
@@ -797,5 +765,15 @@ return (
         <p>© 2026 HireSphere</p>
       </footer>
     </div>
+    
   )}; 
+  // Welcome page
+return (
+  <Welcome
+    onAdminLogin={() => setShowAdminLogin(true)}
+    onUserLogin={() => setShowUserLogin(true)}
+    onRegister={() => setShowRegister(true)}
+  />
+);
+}
   export default App;

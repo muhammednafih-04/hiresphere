@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Applications from "./Application";
-import ManageJobs from "./Managejobs";
+import ManageJobs from "./managejobs";
 
 function AdminDashboard({ accessToken, onLogout }) {
   const [activePage, setActivePage] = useState("dashboard");
